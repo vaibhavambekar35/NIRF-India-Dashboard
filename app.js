@@ -1548,15 +1548,6 @@ async function generateStateBrief(stateId) {
     });
 
     let instRowsHtml = rankedInsts.map(inst => {
-      const scUrl = getScorecardUrl(inst.source_url);
-      const scorecard = scUrl
-        ? `<a href="${scUrl}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline" title="View Official NIRF Scorecard (Graph & Sub-parameters)">Scorecard</a>`
-        : `<span class="text-slate-300 font-mono">—</span>`;
-
-      const pdf = (inst.source_url && inst.source_url.startsWith('http'))
-        ? `<a href="${inst.source_url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline" title="Download Official NIRF DCS Report">PDF</a>`
-        : `<span class="text-slate-300">—</span>`;
-
       return `
         <tr class="hover:bg-slate-50">
           <td class="py-1.5 px-2.5 text-center font-bold text-blue-700 whitespace-nowrap">#${inst.rank}</td>
@@ -1569,8 +1560,6 @@ async function generateStateBrief(stateId) {
           <td class="py-1.5 px-2.5 text-right text-slate-600 whitespace-nowrap">${inst.go ? inst.go.toFixed(1) : '—'}</td>
           <td class="py-1.5 px-2.5 text-right text-slate-600 whitespace-nowrap">${inst.oi ? inst.oi.toFixed(1) : '—'}</td>
           <td class="py-1.5 px-2.5 text-right text-slate-600 whitespace-nowrap">${inst.perception ? inst.perception.toFixed(1) : '—'}</td>
-          <td class="py-1.5 px-2.5 text-center whitespace-nowrap">${scorecard}</td>
-          <td class="py-1.5 px-2.5 text-center whitespace-nowrap">${pdf}</td>
         </tr>
       `;
     }).join('');
@@ -1627,7 +1616,7 @@ async function generateStateBrief(stateId) {
           <span class="text-[10px] text-slate-400">Official Parameter Scores</span>
         </div>
         <div class="overflow-x-auto rounded-lg border border-slate-200">
-          <table class="min-w-[700px] md:min-w-full text-xs divide-y divide-slate-200">
+          <table class="min-w-[620px] md:min-w-full text-xs divide-y divide-slate-200">
             <thead class="bg-slate-50 font-semibold text-slate-600">
               <tr>
                 <th class="py-1.5 px-2.5 text-center">Rank</th>
@@ -1640,8 +1629,6 @@ async function generateStateBrief(stateId) {
                 <th class="py-1.5 px-2.5 text-right" title="Graduation Outcomes">GO</th>
                 <th class="py-1.5 px-2.5 text-right" title="Outreach & Inclusivity">OI</th>
                 <th class="py-1.5 px-2.5 text-right" title="Peer Perception">PR</th>
-                <th class="py-1.5 px-2.5 text-center">Scorecard</th>
-                <th class="py-1.5 px-2.5 text-center">Report</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 bg-white">
